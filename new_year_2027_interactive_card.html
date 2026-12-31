@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#283126">
+<title>The Grand New Year Experience · 2027</title>
+<style>
+:root{--cream:#f5ead5;--gold:#d8b66b;--olive:#596348;--maroon:#651f32;--ink:#24251d;--night:#171b18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#596348 0,#263329 43%,#151b18 100%);min-height:100vh}
+a{color:inherit}.top{position:sticky;top:0;z-index:5;background:#171b18df;backdrop-filter:blur(12px);border-bottom:1px solid #d8b66b66;padding:12px 4vw;display:flex;justify-content:center;gap:22px;flex-wrap:wrap}.top a,.top button{font:inherit;font-size:.9rem;text-decoration:none;color:var(--cream);background:none;border:0;cursor:pointer}.top a:hover,.top button:hover{color:var(--gold)}
+.hero{min-height:90vh;display:grid;place-items:center;text-align:center;padding:70px 18px 55px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#75613b44,transparent 58%)}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#e6c67e88;font-size:3rem;animation:float 5s ease-in-out infinite}.hero:before{left:8%;top:20%}.hero:after{right:9%;bottom:18%;animation-delay:1.5s}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;color:#d9c18e;font-size:.75rem}.hero h1{font-size:clamp(3.4rem,10vw,8rem);line-height:.9;margin:22px 0 8px;color:#f7e8c8;text-shadow:0 5px 30px #d7ad5b66}.hero h1 span{display:block;color:#d7b56d;font-size:.8em}.script{font-style:italic;color:#d9bd82;font-size:clamp(1.1rem,3vw,1.7rem)}.lead{max-width:650px;line-height:1.7;color:#e8dfcb;margin:22px auto}
+.panel{background:linear-gradient(145deg,#f4e8d0,#dfcba7);color:var(--ink);border:1px solid #d9b76b;border-radius:5px;box-shadow:0 18px 50px #0006;max-width:760px;margin:25px auto;padding:25px 28px;position:relative}.panel:before{content:"";position:absolute;inset:8px;border:1px solid #92774466;pointer-events:none}.panel h2{color:var(--maroon);margin:5px 0 12px}.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px 0}.time{min-width:82px;padding:13px 10px;border:1px solid #d8b66b;background:#1d2820cc;border-radius:10px;box-shadow:0 8px 20px #0003}.time b{display:block;font-size:2rem;color:#f2d58e}.time small{letter-spacing:.12em;color:#e8dec6}
+.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#75263a,#481827);color:#fff2d4;border-radius:999px;padding:13px 21px;font:inherit;cursor:pointer;box-shadow:0 5px 18px #0004;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}.btn.olive{background:linear-gradient(135deg,#69734e,#354331)}
+section{padding:55px 18px;max-width:1050px;margin:auto;text-align:center}section h2{font-size:clamp(1.8rem,4vw,2.7rem);color:#e6c77f;margin-bottom:8px}.sub{color:#d5cbb5;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:25px}.tile{border:1px solid #c7a85e88;border-radius:16px;padding:22px;background:linear-gradient(145deg,#354333dd,#202922ee);box-shadow:0 12px 30px #0003}.tile .icon{font-size:2.2rem}.tile h3{color:#e8cb8b;margin:9px 0}.tile p{color:#e2d9c6;line-height:1.55}.wish{display:none;margin-top:20px;padding:18px;border-left:3px solid var(--maroon);background:#fff8e8aa;text-align:left;line-height:1.7}.wish.show{display:block;animation:rise .5s ease}
+.gamebox{max-width:650px;margin:25px auto;border:1px solid var(--gold);border-radius:18px;background:#111b17;padding:18px}.gamehead{display:flex;justify-content:space-between;gap:10px;align-items:center}.playfield{height:260px;position:relative;overflow:hidden;border-radius:12px;margin-top:12px;background:radial-gradient(circle at 50% 0,#596348,#17231c 70%);border:1px solid #c9a95e66}.star{position:absolute;border:0;background:none;font-size:2rem;cursor:pointer;filter:drop-shadow(0 0 9px #ffd978);animation:twinkle .8s infinite alternate}.game-note{font-size:.9rem;color:#d7cdb9}
+footer{text-align:center;padding:35px 15px 50px;color:#cfc4ac;font-size:.9rem}.goldline{width:130px;height:1px;background:var(--gold);margin:18px auto}
+#toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f3e6cb;color:#2a2b20;padding:12px 18px;border-radius:10px;z-index:20;transition:.25s;box-shadow:0 8px 30px #0006}#toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-15px;z-index:10;pointer-events:none;animation:fall linear forwards}
+@keyframes float{50%{transform:translateY(-18px) rotate(20deg)}}@keyframes twinkle{to{transform:scale(1.25);opacity:.65}}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+@media(max-width:520px){.top{gap:12px}.top a,.top button{font-size:.78rem}.panel{padding:22px 16px}.hero{min-height:82vh}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="#home">✧ Home</a><a href="#wishes">Wishes</a><a href="#music">♫ Music</a><a href="#game">★ Game</a><a href="#surprise">Surprise</a><button id="shareTop">↗ Share</button></nav>
+<header class="hero" id="home">
+<div>
+<div class="eyebrow">A little sparkle • A lot of good wishes</div>
+<div class="script">A new chapter begins…</div>
+<h1>Happy New Year<span>2027</span></h1>
+<p class="lead">May the coming year bring fresh beginnings, meaningful moments, good health, peace in your heart and success in everything you set out to do.</p>
+<div class="countdown" aria-label="Countdown to 2027">
+<div class="time"><b id="days">00</b><small>DAYS</small></div><div class="time"><b id="hours">00</b><small>HOURS</small></div><div class="time"><b id="mins">00</b><small>MINUTES</small></div><div class="time"><b id="secs">00</b><small>SECONDS</small></div>
+</div>
+<button class="btn" id="openWish">✦ Open your New Year blessing ✦</button>
+<div class="panel wish" id="mainWish"><h2>A wish from the heart</h2>May your days be bright with laughter, your home be filled with warmth, and your efforts lead to achievements you can be proud of. May you find courage for new beginnings, patience through challenges, and many reasons to be grateful. Wishing you and your loved ones a peaceful, healthy and wonderful 2027!</div>
+</div></header>
+<section id="wishes"><div class="eyebrow">Choose a note to share</div><h2>One year. Many beautiful wishes.</h2><p class="sub">A thoughtful message for every person and every group.</p>
+<div class="grid">
+<div class="tile"><div class="icon">🌿</div><h3>For Friends</h3><p>More laughter, unforgettable memories and exciting adventures together. May 2027 be your year!</p><button class="btn olive copy" data-copy="Wishing you a 2027 full of laughter, exciting adventures, great memories and success. Happy New Year!">Copy wish</button></div>
+<div class="tile"><div class="icon">🏡</div><h3>For Family</h3><p>May our home always be filled with love, good health, togetherness and happiness.</p><button class="btn olive copy" data-copy="Wishing you and our family a year filled with love, good health, peace and togetherness. Happy New Year 2027!">Copy wish</button></div>
+<div class="tile"><div class="icon">🕊️</div><h3>For Elders</h3><p>With respect and gratitude, wishing you comfort, good health and countless peaceful moments.</p><button class="btn olive copy" data-copy="Respectful wishes for a happy and peaceful 2027. May the year bring you good health, happiness, comfort and blessings.">Copy wish</button></div>
+<div class="tile"><div class="icon">✨</div><h3>For Groups</h3><p>To everyone here: may this year bring shared success, positivity and reasons to celebrate.</p><button class="btn olive copy" data-copy="Wishing everyone here a wonderful 2027 filled with good health, happiness, positivity, success and memorable moments. Happy New Year!">Copy wish</button></div>
+</div></section>
+<section id="music"><div class="eyebrow">A little festive atmosphere</div><h2>New Year Vibes ♫</h2><p class="sub">Tap play for a gentle, original bell-and-chime melody. Your browser may ask you to allow audio.</p><button class="btn" id="musicBtn">▶ Play celebration music</button><p class="game-note" id="musicStatus">Music is off</p></section>
+<section id="game"><div class="eyebrow">A tiny celebration challenge</div><h2>Catch the Lucky Stars ★</h2><p class="sub">Tap the stars before they disappear. How many can you collect in 20 seconds?</p>
+<div class="gamebox"><div class="gamehead"><strong id="gameStatus">Ready when you are!</strong><strong>Score: <span id="score">0</span> · Time: <span id="timer">20</span>s</strong></div><div class="playfield" id="field"><span style="position:absolute;inset:45% 0;text-align:center;color:#d7cdb9">Your lucky stars will appear here ✨</span></div><button class="btn olive" id="startGame" style="margin-top:14px">Start game</button><p class="game-note">Tip: tap quickly — each star is worth one point.</p></div></section>
+<section id="surprise"><div class="eyebrow">A final little sparkle</div><h2>Make a wish for 2027 ✨</h2><p class="sub">Take a moment to think of one kind thing you hope to bring into the new year.</p><button class="btn" id="surpriseBtn">Reveal your little reminder</button><div class="panel wish" id="surpriseWish"><h2>Your 2027 reminder</h2>Keep your heart kind, your hopes alive and your steps steady. Small good choices can make a beautiful year. Here's to new dreams and brighter tomorrows! 🌟</div></section>
+<footer><div class="goldline"></div><div class="script">Stay happy · Stay healthy · Stay hopeful</div><p>With warm wishes for you and everyone you love.</p><strong style="color:#e4c57f">HAPPY NEW YEAR 2027</strong></footer>
+<div id="toast" role="status"></div>
+<script>
+const target=new Date('2027-01-01T00:00:00+05:30').getTime();
+function countdown(){let d=Math.max(0,target-Date.now());let vals=[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60];['days','hours','mins','secs'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));if(d===0)document.querySelector('.hero .script').textContent='The new year is here — let it shine!'}
+countdown();setInterval(countdown,1000);
+const toast=(msg)=>{let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)};
+document.getElementById('openWish').onclick=()=>{document.getElementById('mainWish').classList.toggle('show');confetti(45)};
+document.getElementById('surpriseBtn').onclick=()=>{document.getElementById('surpriseWish').classList.toggle('show');confetti(55)};
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);toast('Wish copied — ready to share!')}catch(e){toast(b.dataset.copy)}});
+async function share(){let data={title:'Happy New Year 2027',text:'A little sparkle and a lot of good wishes for 2027!',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);toast('Page link copied!')}}catch(e){}}
+document.getElementById('shareTop').onclick=share;
+function confetti(n){for(let i=0;i<n;i++){let x=document.createElement('i');x.className='confetti';x.textContent=['✦','✧','•','★'][Math.floor(Math.random()*4)];x.style.left=Math.random()*100+'vw';x.style.color=['#e4c57f','#8d9a6d','#a94b5c','#f4ead5'][Math.floor(Math.random()*4)];x.style.fontSize=(10+Math.random()*18)+'px';x.style.animationDuration=(2+Math.random()*3)+'s';document.body.appendChild(x);setTimeout(()=>x.remove(),5200)}}
+let audio=null,osc=[],musicOn=false,step=0,melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
+function music(){let C=window.AudioContext||window.webkitAudioContext;if(!C){toast('Audio is not supported in this browser.');return}if(!audio)audio=new C();if(audio.state==='suspended')audio.resume();musicOn=!musicOn;let btn=document.getElementById('musicBtn');if(musicOn){btn.textContent='Ⅱ Pause celebration music';document.getElementById('musicStatus').textContent='Playing a gentle original chime melody';playNote()}else{btn.textContent='▶ Play celebration music';document.getElementById('musicStatus').textContent='Music is paused';if(window.musicLoop)clearTimeout(window.musicLoop)}}
+function playNote(){if(!musicOn)return;let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=melody[step++%melody.length];g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.055,audio.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.65);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.7);window.musicLoop=setTimeout(playNote,420)}
+document.getElementById('musicBtn').onclick=music;
+let running=false,score=0,remaining=20,gameInterval,spawnInterval;
+function spawn(){if(!running)return;let f=document.getElementById('field'),s=document.createElement('button');s.className='star';s.textContent='★';s.setAttribute('aria-label','Catch star');s.style.left=Math.random()*85+'%';s.style.top=Math.random()*72+'%';s.onclick=()=>{if(!running)return;score++;document.getElementById('score').textContent=score;s.remove()};f.appendChild(s);setTimeout(()=>s.remove(),1100)}
+function endGame(){running=false;clearInterval(gameInterval);clearInterval(spawnInterval);document.getElementById('gameStatus').textContent='Time! You caught '+score+' lucky stars. ✨';document.getElementById('startGame').textContent='Play again';}
+document.getElementById('startGame').onclick=()=>{if(running)return;score=0;remaining=20;running=true;document.getElementById('score').textContent='0';document.getElementById('timer').textContent='20';document.getElementById('gameStatus').textContent='Catch as many as you can!';document.getElementById('field').innerHTML='';document.getElementById('startGame').textContent='Game in progress…';spawn();spawnInterval=setInterval(spawn,650);gameInterval=setInterval(()=>{remaining--;document.getElementById('timer').textContent=remaining;if(remaining<=0)endGame()},1000)};
+</script>
+</body></html>
